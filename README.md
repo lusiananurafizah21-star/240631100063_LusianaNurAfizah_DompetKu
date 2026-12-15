@@ -17,7 +17,7 @@ secara praktis, terstruktur, dan efisien.
 - NIM : 240631100063
 - Kelas : 5B
 - Program Studi : Pendidikan Informatika
-- Universitas : Universitas Trunodjoyo Madura
+- Universitas : Universitas Trunojoyo Madura
 - Mata Kuliah : Pemrograman CMS
 - Tahun Akademik : 2026/2027
 
@@ -108,11 +108,12 @@ tablet, dan smartphone.
 - JavaScript
 - Bootstrap 5
 - XAMPP
+- phpMyAdmin
 - Visual Studio Code
 
 ## Struktur Database
 
-Nama database: db_dompetku
+Nama database: `db_dompetku`
 
 ### Tabel pengeluaran
 
@@ -142,7 +143,25 @@ Nama database: db_dompetku
 4. Kebutuhan pribadi
 5. Lainnya
 
-## Struktur Folder
+## Struktur Repository GitHub
+
+    240631100063_LusianaNurAfizah_DompetKu/
+    ├── Dokumentasi/
+    ├── 240631100063_LusianaNurAfizah_DompetKu.zip
+    ├── db_dompetku.sql
+    └── README.md
+
+Keterangan:
+
+- Dokumentasi: berisi laporan dokumentasi aplikasi.
+- File ZIP: berisi seluruh source code aplikasi DompetKu.
+- db_dompetku.sql: berisi hasil ekspor database MySQL.
+- README.md: berisi informasi aplikasi dan panduan instalasi.
+
+## Struktur Folder Aplikasi
+
+Struktur utama aplikasi setelah file ZIP diekstrak
+dan folder aplikasi diberi nama dompetku:
 
     dompetku/
     ├── application/
@@ -187,28 +206,79 @@ form transaksi, dan modal konfirmasi.
 Mengatur alur aplikasi, menerima input pengguna,
 melakukan validasi, serta menghubungkan Model dan View.
 
-
 ## Cara Instalasi
 
-1. Download file ZIP proyek DompetKu dari GitHub.
-2. Ekstrak file ZIP.
-3. Ubah nama folder hasil ekstraksi menjadi dompetku.
-4. Salin folder dompetku ke C:\xampp\htdocs.
-5. Aktifkan Apache dan MySQL melalui XAMPP.
-6. Buka http://localhost/phpmyadmin/.
-7. Import file db_dompetku.sql.
-8. Sesuaikan konfigurasi database pada
-   application/config/database.php:
+1. Pastikan XAMPP sudah terinstal pada komputer.
 
-   - Hostname: localhost
-   - Username: root
-   - Password: kosong
-   - Database: db_dompetku
-   - Driver: mysqli
+2. Download file ZIP proyek dari repository GitHub:
 
-9. Buka http://localhost/dompetku/ melalui browser.
-10. Login menggunakan akun administrator demonstrasi.
+       240631100063_LusianaNurAfizah_DompetKu.zip
 
+3. Ekstrak file ZIP tersebut.
+
+4. Cari folder hasil ekstraksi yang berisi folder
+   application, assets, system, uploads, dan file index.php.
+
+5. Ubah nama folder tersebut menjadi dompetku.
+
+6. Salin folder dompetku ke dalam direktori htdocs
+   sehingga alamat folder aplikasi menjadi:
+
+       C:\xampp\htdocs\dompetku
+
+7. Jalankan Apache dan MySQL melalui XAMPP.
+
+8. Buka phpMyAdmin melalui browser:
+
+       http://localhost/phpmyadmin/
+
+9. Import file db_dompetku.sql yang tersedia
+   pada repository GitHub.
+
+10. Pastikan database db_dompetku berhasil dibuat
+    dan memiliki tabel pengeluaran serta users.
+
+## Konfigurasi Database
+
+Buka file berikut:
+
+    application/config/database.php
+
+Sesuaikan konfigurasi database dengan pengaturan
+XAMPP pada komputer lokal.
+
+- Hostname : localhost
+- Username : root
+- Password : kosong
+- Database : db_dompetku
+- Database Driver : mysqli
+
+Kemudian buka file:
+
+    application/config/config.php
+
+Pastikan konfigurasi base URL sebagai berikut:
+
+    $config['base_url'] = 'http://localhost/dompetku/';
+
+Pastikan folder uploads tersedia dan dapat ditulisi
+oleh aplikasi untuk menyimpan foto bukti pengeluaran.
+
+## Cara Menjalankan Aplikasi
+
+1. Pastikan Apache dan MySQL dalam keadaan aktif.
+2. Buka browser.
+3. Akses alamat berikut:
+
+       http://localhost/dompetku/
+
+4. Halaman pembuka DompetKu akan ditampilkan.
+5. Klik tombol Mulai Sekarang atau Masuk.
+6. Login menggunakan akun administrator demonstrasi.
+7. Dashboard keuangan dapat digunakan.
+
+Informasi akun administrator demonstrasi diberikan
+kepada dosen untuk keperluan pengujian aplikasi.
 
 ## Cara Penggunaan
 
@@ -225,17 +295,17 @@ melakukan validasi, serta menghubungkan Model dan View.
 
 ## Alur Sistem
 
-Landing Page
-    ↓
-Login
-    ↓
-Dashboard Keuangan
-    ↓
-Pengelolaan Data Pengeluaran
-    ↓
-Logout
-    ↓
-Landing Page
+    Landing Page
+         ↓
+       Login
+         ↓
+    Dashboard Keuangan
+         ↓
+    Pengelolaan Data Pengeluaran
+         ↓
+       Logout
+         ↓
+    Landing Page
 
 ## Dokumentasi Pengujian
 
@@ -251,6 +321,9 @@ Pengujian aplikasi mencakup:
 - Pengujian validasi form.
 - Pengujian upload dan preview foto.
 - Pengujian tampilan responsif.
+
+Laporan dokumentasi beserta tangkapan layar aplikasi
+tersedia pada folder Dokumentasi di repository GitHub.
 
 ## Penggunaan Artificial Intelligence (AI)
 
