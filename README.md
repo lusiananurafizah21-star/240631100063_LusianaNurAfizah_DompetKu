@@ -189,17 +189,15 @@ melakukan validasi, serta menghubungkan Model dan View.
 
 ## Cara Instalasi
 
-
-## Cara Instalasi dan Menjalankan Aplikasi
-
-1. Download repository GitHub dan ekstrak file ZIP.
-2. Salin folder Source_Code ke C:\xampp\htdocs.
-3. Ubah nama folder Source_Code menjadi dompetku.
-4. Jalankan Apache dan MySQL melalui XAMPP.
-5. Buka http://localhost/phpmyadmin/.
-6. Import file db_dompetku.sql.
-7. Pastikan konfigurasi database pada
-   application/config/database.php sebagai berikut:
+1. Download file ZIP proyek DompetKu dari GitHub.
+2. Ekstrak file ZIP.
+3. Ubah nama folder hasil ekstraksi menjadi dompetku.
+4. Salin folder dompetku ke C:\xampp\htdocs.
+5. Aktifkan Apache dan MySQL melalui XAMPP.
+6. Buka http://localhost/phpmyadmin/.
+7. Import file db_dompetku.sql.
+8. Sesuaikan konfigurasi database pada
+   application/config/database.php:
 
    - Hostname: localhost
    - Username: root
@@ -207,7 +205,6 @@ melakukan validasi, serta menghubungkan Model dan View.
    - Database: db_dompetku
    - Driver: mysqli
 
-8. Pastikan folder uploads tersedia dan dapat ditulisi.
 9. Buka http://localhost/dompetku/ melalui browser.
 10. Login menggunakan akun administrator demonstrasi.
 
